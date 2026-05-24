@@ -31,7 +31,9 @@ input {
     border-radius: 8px;
     outline: none;
     transition: border-color 0.3s;
-    width: 200px;
+    /* pro celular*/
+    width: 80%;
+    max-width: 250px;
 }
 
 input:focus {
