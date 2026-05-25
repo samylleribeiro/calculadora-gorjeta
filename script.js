@@ -6,13 +6,21 @@ function calcular() {
     let resultado = document.getElementById('resultado');
 
     // 2. Verificar se os campos não estão vazios ou inválidos
-    if (isNaN(valorProduto) || isNaN(gorjeta)) {
-        resultado.innerText = "Por favor, digite o valor do produto e a porcentagem da gorjeta! ❌";
-        document.body.style.backgroundColor = "#ffebee"; 
-        resultado.style.color = "#c62828";
-        document.getElementById('valorProduto').focus(); // direciona para adicionar o valor do produto
-        return;
-    }
+   if (isNaN(valorProduto) || isNaN(gorjeta)) {
+    resultado.innerText = "Por favor, digite o valor do produto e a porcentagem da gorjeta! ❌";
+    
+    if (document.body.classList.contains("dark-mode")) {
+        document.body.style.backgroundColor = "#2d1a1a"; // Fundo vinho escuro
+        resultado.style.color = "#ff8a80"; // 🌟 Vermelho bem clarinho/pastel (perfeito para ler no escuro!)
+    } else {
+        document.body.style.backgroundColor = "#ffebee"; // Fundo rosa claro
+        resultado.style.color = "#c62828"; // Vermelho escuro
+    } 
+    
+    document.querySelector('.container-resultado').style.display = 'block';
+    document.getElementById('valorProduto').focus(); 
+    return;
+}
 
     // 3. Limpar estilos de erro caso o cálculo seja feito com sucesso
     document.body.style.backgroundColor = ""; 
